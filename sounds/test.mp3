@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundStorm MAX</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#0f172a,#020617);
+color:white;
+}
+
+header{
+text-align:center;
+padding:60px 20px;
+}
+
+header h1{
+font-size:50px;
+background:linear-gradient(90deg,#22d3ee,#9333ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:#334155;
+}
+
+button,a{
+padding:8px 12px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+margin-right:8px;
+text-decoration:none;
+display:inline-block;
+font-weight:bold;
+}
+
+.play{
+background:#22c55e;
+color:black;
+}
+
+.download{
+background:#3b82f6;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SoundStorm MAX</h1>
+<p>All sounds hosted locally. 100% working.</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+// IMPORTANT:
+// These must match real files inside your repo in /sounds folder
+
+const sounds = [
+  {name:"Test Sound 1", file:"sounds/test.mp3"},
+  {name:"Test Sound 2", file:"sounds/test.mp3"},
+  {name:"Test Sound 3", file:"sounds/test.mp3"},
+  {name:"Test Sound 4", file:"sounds/test.mp3"}
+];
+
+const grid = document.getElementById("grid");
+
+sounds.forEach(sound => {
+
+  const card = document.createElement("div");
+  card.className="card";
+
+  const title = document.createElement("h3");
+  title.textContent = sound.name;
+
+  const playBtn = document.createElement("button");
+  playBtn.textContent="Play";
+  playBtn.className="play";
+  playBtn.onclick=()=>{
+    const audio = new Audio(sound.file);
+    audio.play();
+  };
+
+  const downloadBtn = document.createElement("a");
+  downloadBtn.textContent="Download";
+  downloadBtn.href=sound.file;
+  downloadBtn.download="";
+  downloadBtn.className="download";
+
+  card.appendChild(title);
+  card.appendChild(playBtn);
+  card.appendChild(downloadBtn);
+
+  grid.appendChild(card);
+});
+
+</script>
+
+</body>
+</html>
